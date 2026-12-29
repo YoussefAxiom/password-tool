@@ -36,3 +36,10 @@ Picking lowercase and digits gives `1 | 4 = 5` (0101), and `flags & USE_DIGITS` 
 - Generating random characters with `<random>` (`random_device` for the seed, `mt19937` and `uniform_int_distribution` for the picks).
 - Analysing a string character by character with `islower`, `isupper`, `isdigit`, and looking for weak patterns with `find`.
 - Turning a score into a clear label and a short tip, instead of only printing a number.
+
+## Interview question
+
+**Why is `std::random_device` the right source here, and `rand()` the wrong one?**
+
+`rand()` is a deterministic sequence seeded from a predictable value, so two runs can produce the same password and an attacker who sees one output can narrow the next. `std::random_device` asks the operating system for entropy, which is what a password generator needs; it is slower, and that is the correct trade for something generated once per user action.
+
