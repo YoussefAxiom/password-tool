@@ -99,7 +99,11 @@ string buildAlphabet(int flags) {
 }
 
 // Picks one character from the alphabet until the password has the wanted length.
-string generatePassword(int length, int flags, mt19937 &rng) {
+// The generator is a random_device, not a mt19937: a Mersenne Twister's state can be
+// recovered from about 624 of its own outputs, which is the wrong property for the
+// one secret this program exists to produce. random_device draws from the operating
+// system's CSPRNG (BCryptGenRandom on Windows, getrandom on Linux).
+string generatePassword(int length, int flags, random_device &rng) {
     string alphabet = buildAlphabet(flags);
     uniform_int_distribution<size_t> pick(0, alphabet.size() - 1);
 
@@ -204,8 +208,7 @@ void generate() {
         return;
     }
 
-    random_device seed;
-    mt19937 rng(seed());
+    random_device rng;
     string password = generatePassword(length, flags, rng);
 
     int used = 0;
