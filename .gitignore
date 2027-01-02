@@ -2,3 +2,12 @@ build/
 a.out
 *.o
 __pycache__/
+
+# local secrets and key files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
